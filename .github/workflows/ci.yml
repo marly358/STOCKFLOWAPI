@@ -46,13 +46,10 @@ jobs:
     env:
       POSTMAN_TARGET: ci
       POSTMAN_BASE_URL: http://127.0.0.1:3000
-      POSTMAN_BODEGUERO_PASSWORD: CiOnlyBodeguero123
       PORT: 3000
       MONGO_URI: mongodb://127.0.0.1:27017/stockflow_test?replicaSet=rs0
-      JWT_SECRET: ci-only-jwt-secret-for-stockflow-tests
       ADMIN_NAME: Newman CI Admin
       ADMIN_EMAIL: newman-ci-admin@example.test
-      ADMIN_PASSWORD: CiOnlyAdmin12345
 
     steps:
       - name: Checkout code
@@ -66,6 +63,23 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Prepare masked CI credentials
+        run: |
+          set -euo pipefail
+          jwt_secret="$(openssl rand -hex 32)"
+          admin_password="Admin$(openssl rand -hex 12)9"
+          bodeguero_password="Bodeguero$(openssl rand -hex 12)9"
+
+          printf '::add-mask::%s\n' "$jwt_secret"
+          printf '::add-mask::%s\n' "$admin_password"
+          printf '::add-mask::%s\n' "$bodeguero_password"
+
+          {
+            printf 'JWT_SECRET=%s\n' "$jwt_secret"
+            printf 'ADMIN_PASSWORD=%s\n' "$admin_password"
+            printf 'POSTMAN_BODEGUERO_PASSWORD=%s\n' "$bodeguero_password"
+          } >> "$GITHUB_ENV"
 
       - name: Start isolated MongoDB replica set
         run: |
@@ -110,3 +124,26 @@ jobs:
 
       - name: Run Postman collection
         run: npm run test:postman
+
+      - name: Show API server log
+        if: always()
+        run: |
+          if [ -f server.log ]; then
+            echo "::group::API server log"
+            cat server.log
+            echo "::endgroup::"
+          else
+            echo "server.log no existe; el servidor pudo no haber iniciado."
+          fi
+
+      - name: Show MongoDB container log
+        if: always()
+        run: |
+          if docker inspect stockflow-mongodb >/dev/null 2>&1; then
+            echo "::group::MongoDB container log"
+            docker logs --tail 200 stockflow-mongodb 2>&1
+            echo "::endgroup::"
+          else
+            echo "El contenedor MongoDB no existe; no hay logs que mostrar."
+          fi
+        
