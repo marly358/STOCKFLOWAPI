@@ -28,6 +28,39 @@
   font-size: 0.875rem;
 }
 
+.app-header-actions {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.app-user {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.logout-button,
+.login-button {
+  border: 0;
+  border-radius: 0.55rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.logout-button {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-heading);
+  padding: 0.55rem 0.75rem;
+}
+
+.logout-button:hover,
+.logout-button:focus-visible {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
 .page-shell {
   margin: 0 auto;
   max-width: 72rem;
@@ -79,4 +112,52 @@
   border-radius: 50%;
   height: 0.6rem;
   width: 0.6rem;
+}
+
+.login-form {
+  display: grid;
+  gap: 0.65rem;
+  max-width: 24rem;
+}
+
+.login-form label {
+  color: var(--color-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: 0.35rem;
+}
+
+.login-form input {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  color: var(--color-heading);
+  font: inherit;
+  padding: 0.8rem 0.85rem;
+}
+
+.login-form input:focus {
+  border-color: var(--color-primary);
+  outline: 3px solid rgba(20, 108, 148, 0.12);
+}
+
+.login-button {
+  background: var(--color-primary);
+  color: #fff;
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+}
+
+.login-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.form-error {
+  background: #fff2f2;
+  border: 1px solid #efb4b4;
+  border-radius: 0.55rem;
+  color: #8a2525;
+  margin: 0.5rem 0 0;
+  padding: 0.75rem;
 }
