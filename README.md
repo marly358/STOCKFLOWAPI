@@ -177,6 +177,23 @@ npm test
 npm run test:postman
 ```
 
+## Frontend
+
+El frontend React + Vite esta en `frontend/` y mantiene sus dependencias
+separadas del backend. Con Node.js 20.19 o posterior, configura el backend
+localmente y ejecuta estos comandos en PowerShell:
+
+```powershell
+cd frontend
+npm ci
+Copy-Item .env.example .env
+npm run dev
+```
+
+`.env.example` apunta a la API local (`http://localhost:3000/api`). Cuando se
+despliegue el backend, configura `VITE_API_URL` con la URL base de la API
+desplegada; no se incluye aqui una URL de produccion.
+
 ## CI / GitHub Actions
 
 El workflow de `.github/workflows/ci.yml` usa Node.js 20 y ejecuta `npm ci`,

@@ -1,0 +1,82 @@
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app-header {
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1.5rem, 6vw, 6rem);
+}
+
+.app-brand {
+  color: var(--color-heading);
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.app-brand span {
+  color: var(--color-primary);
+}
+
+.app-label {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.page-shell {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: clamp(4rem, 12vh, 8rem) 1.5rem;
+}
+
+.welcome-panel {
+  max-width: 42rem;
+}
+
+.welcome-eyebrow {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+}
+
+.welcome-panel h1 {
+  color: var(--color-heading);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.welcome-copy {
+  color: var(--color-muted);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  margin: 1.5rem 0 2rem;
+  max-width: 36rem;
+}
+
+.setup-status {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  color: var(--color-heading);
+  display: inline-flex;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+}
+
+.setup-status-indicator {
+  background: var(--color-primary);
+  border-radius: 50%;
+  height: 0.6rem;
+  width: 0.6rem;
+}
