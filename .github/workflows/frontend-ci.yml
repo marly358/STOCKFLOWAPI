@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   frontend:
-    name: Frontend lint and build
+    name: Frontend lint, tests and build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -35,7 +35,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20.19.0
+          node-version: 22.15.0
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
@@ -44,6 +44,27 @@ jobs:
 
       - name: Run lint
         run: npm run lint
+
+      - name: Run unit tests
+        run: npm run test
+
+      - name: Set up Chrome and ChromeDriver
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-chromedriver: true
+          install-dependencies: true
+
+      - name: Verify Chrome and ChromeDriver
+        run: |
+          "${{ steps.setup-chrome.outputs.chrome-path }}" --version
+          "${{ steps.setup-chrome.outputs.chromedriver-path }}" --version
+
+      - name: Run Selenium E2E tests
+        run: npm run test:e2e
+        env:
+          E2E_HEADLESS: 'true'
 
       - name: Build frontend
         run: npm run build
